@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FILMSLVL // CINEMA ARCHIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --panel: #101015;
+      --panel-hover: #16161d;
+      --border: #2b2b36;
+      --accent: #ccff00;
+      --hot: #ff2a5f;
+      --cyan: #00f0ff;
+      --text: #ededf2;
+      --muted: #8a8a9b;
+      --mono: 'JetBrains Mono', monospace;
+      --display: 'Unbounded', sans-serif;
+      --sans: 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Легкие CRT-сканлайны */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(0, 0, 0, 0.14) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: #0b0b0f;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      margin-right: 8px;
+      box-shadow: 0 0 8px var(--accent);
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0.25; } }
+
+    .marquee {
+      border-bottom: 1px solid var(--border);
+      background: var(--accent);
+      color: #050505;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 5px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: scroll 28s linear infinite;
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(26px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero-sub {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 14px;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.12s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 var(--accent);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #070709;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-hot {
+      border-color: var(--hot);
+      color: var(--hot);
+    }
+    .btn-hot:hover {
+      border-color: var(--hot);
+      color: #fff;
+      background: var(--hot);
+      box-shadow: 3px 3px 0 #fff;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .filter-group, .search-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input, .select {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 9px 12px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus { border-color: var(--accent); }
+    .input { min-width: 220px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: 0.15s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      background: var(--panel-hover);
+      border-color: var(--accent);
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0 var(--accent);
+    }
+
+    .win-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      background: #0c0c10;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .poster-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: #09090d;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.04);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .poster-wrap img { transform: scale(1.03); }
+
+    .poster-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      font-family: var(--display);
+      font-size: 20px;
+      color: var(--muted);
+      background: repeating-linear-gradient(45deg, #0d0d12, #0d0d12 10px, #13131a 10px, #13131a 20px);
+    }
+
+    .badge-tier {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 8px;
+      background: #070709;
+      border: 1px solid var(--text);
+      color: var(--text);
+    }
+
+    .tier-S { background: var(--hot); border-color: #fff; color: #fff; }
+    .tier-A { background: var(--accent); border-color: #070709; color: #070709; }
+    .tier-B { background: #121218; border-color: var(--cyan); color: var(--cyan); }
+
+    .badge-rec {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 8px;
+      background: var(--accent);
+      color: #050505;
+      border: 1px solid #050505;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-family: var(--display);
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .meta-line {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .score-box {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: #0a0a0e;
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .vibe-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cyan);
+      border-left: 2px solid var(--cyan);
+      padding-left: 8px;
+    }
+
+    .review-preview {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #c8c8d4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .empty {
+      border: 1px dashed var(--border);
+      padding: 48px 20px;
+      text-align: center;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+
+    /* Модальное окно-досье */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 7, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      box-shadow: 8px 8px 0 rgba(204, 255, 0, 0.25);
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 22px;
+      padding: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .modal-content { grid-template-columns: 1fr; }
+      .modal-poster { max-width: 220px; margin: 0 auto; }
+    }
+
+    .modal-poster img {
+      width: 100%;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .modal-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-review {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-wrap;
+      background: #0b0b0f;
+      border: 1px solid var(--border);
+      padding: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="status-dot"></span>SYS://FILMSLVL.ARCHIVE [NODE_ONLINE]</div>
+    <div id="statsBar">LOGS: 0 // RECOMMENDED: 0 // AVG_SCORE: —</div>
+  </header>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      /// PERSONAL CINEMA LOG &amp; CURATED PICKS /// CLICK ANY CARD TO OPEN FULL DOSSIER /// USE [★ RECOMMENDED] FOR MUST-WATCH LIST /// POWERED BY OBSIDIAN + PYTHON + GITHUB PAGES /// &nbsp;&nbsp;&nbsp;&nbsp;
+      /// PERSONAL CINEMA LOG &amp; CURATED PICKS /// CLICK ANY CARD TO OPEN FULL DOSSIER /// USE [★ RECOMMENDED] FOR MUST-WATCH LIST /// POWERED BY OBSIDIAN + PYTHON + GITHUB PAGES ///
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>FILMS<span>LVL</span> // ARCHIVE</h1>
+        <p class="hero-sub">&gt;_ личный кинодневник, оценки без воды и отборный список рекомендаций</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-hot" id="randomBtn">[ 🎲 ЧТО ПОСМОТРЕТЬ? ]</button>
+        <button class="btn" id="shareRecsBtn">[ 🔗 ССЫЛКА НА МОИ СОВЕТЫ ]</button>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="filter-group">
+        <button class="btn active" data-filter="all">[ ВСЕ ФИЛЬМЫ ]</button>
+        <button class="btn" data-filter="rec">[ ★ СОВЕТУЮ ]</button>
+        <button class="btn" data-filter="s">[ S-TIER ]</button>
+      </div>
+      <div class="search-group">
+        <input type="text" id="searchInput" class="input" placeholder=">_ поиск по названию / вайбу..." />
+        <select id="sortSelect" class="select">
+          <option value="watched">СОРТ: НОВЫЕ</option>
+          <option value="rating">СОРТ: ОЦЕНКА</option>
+          <option value="year">СОРТ: ГОД</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="moviesGrid" class="grid"></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog">
+      <div class="win-bar">
+        <span id="modalHeaderId">DOSSIER // FILE.MD</span>
+        <button class="btn" id="closeModalBtn" style="padding:2px 8px;">[ X ]</button>
+      </div>
+      <div class="modal-content" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./data/movies.js"></script>
+  <script>
+    let movies = Array.isArray(window.MOVIES_DATA) ? window.MOVIES_DATA : [];
+    let currentFilter = new URLSearchParams(location.search).get('filter') || 'all';
+
+    const grid = document.getElementById('moviesGrid');
+    const statsBar = document.getElementById('statsBar');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalBody = document.getElementById('modalBody');
+    const modalHeaderId = document.getElementById('modalHeaderId');
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function asciiBar(rating) {
+      const filled = Math.max(0, Math.min(10, Math.round(Number(rating) || 0)));
+      return '█'.repeat(filled) + '░'.repeat(10 - filled);
+    }
+
+    function updateStats() {
+      const total = movies.length;
+      const recs = movies.filter(m => m.recommend).length;
+      const avg = total
+        ? (movies.reduce((acc, m) => acc + (Number(m.rating) || 0), 0) / total).toFixed(1)
+        : '—';
+      statsBar.textContent = `LOGS: ${String(total).padStart(2, '0')} // RECOMMENDED: ${String(recs).padStart(2, '0')} // AVG_SCORE: ${avg}`;
+    }
+
+    function syncFilterButtons() {
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === currentFilter);
+      });
+    }
+
+    function getFilteredMovies() {
+      const q = searchInput.value.trim().toLowerCase();
+      const sortBy = sortSelect.value;
+
+      return movies
+        .filter(m => {
+          if (currentFilter === 'rec' && !m.recommend) return false;
+          if (currentFilter === 's' && String(m.tier).toUpperCase() !== 'S') return false;
+          if (!q) return true;
+          return [m.title, m.vibe, m.review, m.director, m.genre, m.year]
+            .some(val => String(val || '').toLowerCase().includes(q));
+        })
+        .sort((a, b) => {
+          if (sortBy === 'rating') return (Number(b.rating) || 0) - (Number(a.rating) || 0);
+          if (sortBy === 'year') return (Number(b.year) || 0) - (Number(a.year) || 0);
+          return String(b.watched || '').localeCompare(String(a.watched || ''));
+        });
+    }
+
+    function render() {
+      syncFilterButtons();
+      const list = getFilteredMovies();
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty" style="grid-column: 1 / -1;">[ ПУСТО // ФИЛЬМЫ ПО ЗАПРОСУ НЕ НАЙДЕНЫ ]</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((m, idx) => {
+        const tier = esc(m.tier || 'B');
+        const posterHtml = m.poster
+          ? `<img src="${esc(m.poster)}" alt="${esc(m.title)}" loading="lazy" />`
+          : `<div class="poster-fallback">${esc(m.title)}</div>`;
+
+        return `
+          <article class="card" data-id="${esc(m.id)}">
+            <div class="win-bar">
+              <span>#${String(idx + 1).padStart(3, '0')} // ${esc(m.id)}.md</span>
+              <span>${esc(m.watched || '')}</span>
+            </div>
+            <div class="poster-wrap">
+              ${posterHtml}
+              <span class="badge-tier tier-${tier}">TIER // ${tier}</span>
+              ${m.recommend ? `<span class="badge-rec">★ REC</span>` : ''}
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">${esc(m.title)}</h2>
+              <div class="meta-line">
+                <span>${esc(m.year)}${m.director ? ' · ' + esc(m.director) : ''}</span>
+                <span>${esc(m.genre || '')}</span>
+              </div>
+              <div class="score-box">
+                <span>[${asciiBar(m.rating)}]</span>
+                <strong>${esc(m.rating)}/10</strong>
+              </div>
+              ${m.vibe ? `<div class="vibe-tag">VIBE // ${esc(m.vibe)}</div>` : ''}
+              <p class="review-preview">${esc(m.review || 'Без текстового отзыва.')}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(movie) {
+      if (!movie) return;
+      history.replaceState(null, '', `#${encodeURIComponent(movie.id)}`);
+      modalHeaderId.textContent = `DOSSIER // ${movie.id.toUpperCase()}.MD`;
+
+      const posterHtml = movie.poster
+        ? `<img src="${esc(movie.poster)}" alt="${esc(movie.title)}" />`
+        : `<div class="poster-fallback" style="aspect-ratio:2/3;">${esc(movie.title)}</div>`;
+
+      modalBody.innerHTML = `
+        <div class="modal-poster">${posterHtml}</div>
+        <div class="modal-info">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; font-family:var(--mono); font-size:12px;">
+            <span style="background:var(--hot); color:#fff; padding:3px 8px; font-weight:700;">TIER: ${esc(movie.tier)}</span>
+            ${movie.recommend ? `<span style="background:var(--accent); color:#000; padding:3px 8px; font-weight:700;">★ ЛИЧНО СОВЕТУЮ</span>` : ''}
+            <span style="border:1px solid var(--border); padding:3px 8px; color:var(--muted);">WATCHED: ${esc(movie.watched || '—')}</span>
+          </div>
+          <h2 style="font-family:var(--display); font-size:24px;">${esc(movie.title)} <span style="color:var(--muted); font-size:16px;">(${esc(movie.year)})</span></h2>
+          <div class="meta-line" style="justify-content:flex-start; gap:16px;">
+            ${movie.director ? `<span>DIR: ${esc(movie.director)}</span>` : ''}
+            ${movie.genre ? `<span>GENRE: ${esc(movie.genre)}</span>` : ''}
+          </div>
+          <div class="score-box">
+            <span>SCORE [${asciiBar(movie.rating)}]</span>
+            <strong>${esc(movie.rating)} / 10</strong>
+          </div>
+          ${movie.vibe ? `<div class="vibe-tag">VIBE // ${esc(movie.vibe)}</div>` : ''}
+          <div class="modal-review">${esc(movie.review || 'Отзыв пока не добавлен.')}</div>
+          <div class="modal-actions">
+            <button class="btn" id="copyMovieLinkBtn">[ 🔗 СКОПИРОВАТЬ ССЫЛКУ НА ОБЗОР ]</button>
+            ${movie.imdb_url ? `<a class="btn" href="${esc(movie.imdb_url)}" target="_blank" rel="noopener" style="text-decoration:none;">[ IMDB ↗ ]</a>` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('copyMovieLinkBtn').onclick = (e) => {
+        const url = `${location.origin}${location.pathname}#${encodeURIComponent(movie.id)}`;
+        navigator.clipboard.writeText(url);
+        e.target.textContent = '[ ✓ ССЫЛКА В БУФЕРЕ ]';
+      };
+
+      modalBackdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    }
+
+    grid.addEventListener('click', e => {
+      const card = e.target.closest('.card');
+      if (!card) return;
+      openModal(movies.find(m => m.id === card.dataset.id));
+    });
+
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    searchInput.addEventListener('input', render);
+    sortSelect.addEventListener('change', render);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    document.getElementById('randomBtn').addEventListener('click', () => {
+      const pool = movies.filter(m => m.recommend);
+      const targetPool = pool.length ? pool : movies;
+      if (!targetPool.length) return;
+      openModal(targetPool[Math.floor(Math.random() * targetPool.length)]);
+    });
+
+    document.getElementById('shareRecsBtn').addEventListener('click', e => {
+      const url = `${location.origin}${location.pathname}?filter=rec`;
+      navigator.clipboard.writeText(url);
+      const orig = e.target.textContent;
+      e.target.textContent = '[ ✓ ССЫЛКА НА СОВЕТЫ СКОПИРОВАНА ]';
+      setTimeout(() => { e.target.textContent = orig; }, 2200);
+    });
+
+    async function init() {
+      try {
+        const res = await fetch(`./data/movies.json?t=${Date.now()}`);
+        if (res.ok) movies = await res.json();
+      } catch (_) {}
+
+      updateStats();
+      render();
+
+      const hashId = decodeURIComponent(location.hash.slice(1));
+      if (hashId) {
+        const found = movies.find(m => m.id === hashId);
+        if (found) openModal(found);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
