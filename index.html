@@ -479,7 +479,22 @@
       <div class="modal-content" id="modalBody"></div>
     </div>
   </div>
-
+<style>
+    .comments-box { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border); font-family: var(--mono); }
+    .comments-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--accent); margin-bottom: 10px; letter-spacing: 0.04em; }
+    .comments-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; margin-bottom: 12px; padding-right: 4px; }
+    .comment-item { border: 1px solid var(--border); background: rgba(255, 255, 255, 0.02); padding: 8px 10px; font-size: 12px; }
+    .comment-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .comment-author { color: var(--accent); font-weight: 700; }
+    .comment-body { color: #eaeaea; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+    .comment-empty { font-size: 12px; color: var(--muted); padding: 6px 0; }
+    .comment-form { display: flex; flex-direction: column; gap: 8px; }
+    .comment-form .input { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 12px; }
+    .comment-form textarea.input { resize: vertical; min-height: 60px; }
+    .comment-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .comment-status { font-size: 11px; color: var(--muted); }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./data/movies.js"></script>
   <script>
     let movies = Array.isArray(window.MOVIES_DATA) ? window.MOVIES_DATA : [];
@@ -581,7 +596,106 @@
         `;
       }).join('');
     }
+const SUPABASE_URL = 'https://egfqvdtcwkhragnryggh.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_zvV8CbNEKfAKZBZf6wCxJw_7_L2FxlS';
+    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+    let activeCommentMovieId = null;
 
+    function formatCommentDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+
+    async function loadComments(movieId) {
+      const listEl = document.getElementById('commentsList');
+      const countEl = document.getElementById('commentsCount');
+      if (!listEl) return;
+      if (!sb) {
+        listEl.innerHTML = `<div class="comment-empty">&gt;_ модуль комментариев недоступен</div>`;
+        return;
+      }
+
+      const { data, error } = await sb
+        .from('comments')
+        .select('id, author, body, created_at')
+        .eq('movie_id', movieId)
+        .order('created_at', { ascending: true });
+
+      if (activeCommentMovieId !== movieId || !document.getElementById('commentsList')) return;
+
+      if (error) {
+        listEl.innerHTML = `<div class="comment-empty">&gt;_ ошибка загрузки лога</div>`;
+        return;
+      }
+
+      if (countEl) countEl.textContent = `[${data.length}]`;
+
+      if (!data.length) {
+        listEl.innerHTML = `<div class="comment-empty">&gt;_ пока пусто — оставь первый коммент</div>`;
+        return;
+      }
+
+      listEl.innerHTML = data.map(c => `
+        <div class="comment-item">
+          <div class="comment-meta">
+            <span class="comment-author">@${esc(String(c.author || 'anon'))}</span>
+            <span>${esc(formatCommentDate(c.created_at))}</span>
+          </div>
+          <div class="comment-body">${esc(String(c.body || ''))}</div>
+        </div>
+      `).join('');
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+
+    function initComments(movieId) {
+      activeCommentMovieId = movieId;
+      const form = document.getElementById('commentForm');
+      const authorInput = document.getElementById('commentAuthor');
+      const bodyInput = document.getElementById('commentText');
+      const statusEl = document.getElementById('commentStatus');
+      const submitBtn = document.getElementById('commentSubmitBtn');
+
+      if (authorInput) {
+        authorInput.value = localStorage.getItem('filmslvl_nick') || '';
+      }
+
+      loadComments(movieId);
+
+      if (!form) return;
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        if (!sb) return;
+
+        const author = authorInput.value.trim();
+        const body = bodyInput.value.trim();
+        if (!author || !body) return;
+
+        const lastSent = Number(localStorage.getItem('filmslvl_last_comment_ts') || 0);
+        const waitSec = Math.ceil((15000 - (Date.now() - lastSent)) / 1000);
+        if (waitSec > 0) {
+          statusEl.textContent = `>_ антиспам: подожди ${waitSec} сек.`;
+          return;
+        }
+
+        submitBtn.disabled = true;
+        statusEl.textContent = '>_ отправка...';
+
+        const { error } = await sb.from('comments').insert([{ movie_id: movieId, author, body }]);
+        submitBtn.disabled = false;
+
+        if (error) {
+          statusEl.textContent = '>_ ошибка отправки';
+          return;
+        }
+
+        localStorage.setItem('filmslvl_nick', author);
+        localStorage.setItem('filmslvl_last_comment_ts', String(Date.now()));
+        bodyInput.value = '';
+        statusEl.textContent = '>_ записано в лог';
+        loadComments(movieId);
+      };
+    }
     function openModal(movie) {
       if (!movie) return;
       history.replaceState(null, '', `#${encodeURIComponent(movie.id)}`);
@@ -614,9 +728,27 @@
             <button class="btn" id="copyMovieLinkBtn">[ 🔗 СКОПИРОВАТЬ ССЫЛКУ НА ОБЗОР ]</button>
             ${movie.imdb_url ? `<a class="btn" href="${esc(movie.imdb_url)}" target="_blank" rel="noopener" style="text-decoration:none;">[ IMDB ↗ ]</a>` : ''}
           </div>
+
+          <div class="comments-box">
+            <div class="comments-head">
+              <span>COMMENTS_LOG // GUESTBOOK</span>
+              <span id="commentsCount">[0]</span>
+            </div>
+            <div class="comments-list" id="commentsList">
+              <div class="comment-empty">&gt;_ загрузка...</div>
+            </div>
+            <form class="comment-form" id="commentForm">
+              <input type="text" id="commentAuthor" class="input" placeholder=">_ твой ник (до 32 симв.)" maxlength="32" required />
+              <textarea id="commentText" class="input" placeholder=">_ черкани мнение по фильму..." maxlength="600" required></textarea>
+              <div class="comment-foot">
+                <span class="comment-status" id="commentStatus"></span>
+                <button type="submit" class="btn btn-hot" id="commentSubmitBtn">[ ОТПРАВИТЬ ]</button>
+              </div>
+            </form>
+          </div>
         </div>
       `;
-
+      initComments(movie.id);
       document.getElementById('copyMovieLinkBtn').onclick = (e) => {
         const url = `${location.origin}${location.pathname}#${encodeURIComponent(movie.id)}`;
         navigator.clipboard.writeText(url);
