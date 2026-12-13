@@ -632,7 +632,7 @@ const SUPABASE_URL = 'https://egfqvdtcwkhragnryggh.supabase.co';
       if (countEl) countEl.textContent = `[${data.length}]`;
 
       if (!data.length) {
-        listEl.innerHTML = `<div class="comment-empty">&gt;_ пока пусто — оставь первый коммент</div>`;
+        listEl.innerHTML = `<div class="comment-empty">&gt;_ тихо пусто — напиши эсемэск</div>`;
         return;
       }
 
@@ -738,8 +738,8 @@ const SUPABASE_URL = 'https://egfqvdtcwkhragnryggh.supabase.co';
               <div class="comment-empty">&gt;_ загрузка...</div>
             </div>
             <form class="comment-form" id="commentForm">
-              <input type="text" id="commentAuthor" class="input" placeholder=">_ твой ник (до 32 симв.)" maxlength="32" required />
-              <textarea id="commentText" class="input" placeholder=">_ черкани мнение по фильму..." maxlength="600" required></textarea>
+              <input type="text" id="commentAuthor" class="input" placeholder=">_ твой ник(оч нишев) (до 32 симв.)" maxlength="32" required />
+              <textarea id="commentText" class="input" placeholder=">_ мнение думанье оставить можешь..." maxlength="600" required></textarea>
               <div class="comment-foot">
                 <span class="comment-status" id="commentStatus"></span>
                 <button type="submit" class="btn btn-hot" id="commentSubmitBtn">[ ОТПРАВИТЬ ]</button>
