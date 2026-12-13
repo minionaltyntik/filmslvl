@@ -51,6 +51,23 @@
     "_lookup_year": 2023
   },
   {
+    "id": "sinners",
+    "title": "Sinners",
+    "year": 2025,
+    "rating": 7,
+    "tier": "A",
+    "recommend": true,
+    "vibe": "америкоскийдвиж(вестерн)",
+    "watched": "2026-11-25",
+    "review": "два брата нафармили бумажэк в ковбойских краях бекнули домой подцепили церковного меньона с гитарой собрали мега стак для песен плясок и кароч ранчо движуха потом чуть вампирных неприятностей а так океи",
+    "poster": "https://m.media-amazon.com/images/M/MV5BNjIwZWY4ZDEtMmIxZS00NDA4LTg4ZGMtMzUwZTYyNzgxMzk5XkEyXkFqcGc@._V1_.jpg",
+    "director": "",
+    "genre": "",
+    "imdb_url": "https://www.imdb.com/title/tt31193180/",
+    "_lookup_title": "Sinners",
+    "_lookup_year": 2025
+  },
+  {
     "id": "my-neighbor-totoro",
     "title": "My neighbor totoro",
     "year": 1988,
@@ -66,6 +83,23 @@
     "imdb_url": "https://www.imdb.com/title/tt0096283/",
     "_lookup_title": "My neighbor totoro",
     "_lookup_year": 1988
+  },
+  {
+    "id": "jackie-brown",
+    "title": "Jackie Brown",
+    "year": 1997,
+    "rating": 7,
+    "tier": "A",
+    "recommend": false,
+    "vibe": "америкоскийдвиж",
+    "watched": "2026-10-06",
+    "review": "Сэмюел Джексон во главе америкосовкой банда движухи, картельские потасовки+вумен стюардесса контрабандит для шефа, но там подстава наводки тупич менты туда сюда чуть трупов (дама сказала фильм отстой нот рекоменд)",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZmUxZjY3MDktNGI5NS00MTQ5LWE0YWItZWQzNmZhNjhkZDYyXkEyXkFqcGc@._V1_.jpg",
+    "director": "",
+    "genre": "",
+    "imdb_url": "https://www.imdb.com/title/tt0119396/",
+    "_lookup_title": "Jackie Brown",
+    "_lookup_year": 1997
   },
   {
     "id": "f1",
@@ -117,5 +151,22 @@
     "imdb_url": "https://www.imdb.com/title/tt15398776/",
     "_lookup_title": "Oppenheimer",
     "_lookup_year": 2023
+  },
+  {
+    "id": "the-hobbit-an-unexpected-journey",
+    "title": "The Hobbit An Unexpected Journey",
+    "year": 2012,
+    "rating": 10,
+    "tier": "S",
+    "recommend": true,
+    "vibe": "ПИКОФФИКШН",
+    "watched": "2018-12-16",
+    "review": "пикоффикшн Толкин босс бог админ и тд, Питер Джексон тож не промах челик. Сидит брух в подземной халабуде курит трубку приходит колдунн в шляпе потом чуть гномов на трапезу заскакивает но и собственн приключения чуть тролей паучков колдовства пакостей в Еребор вобщемтт",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTcwNTE4MTUxMl5BMl5BanBnXkFtZTcwMDIyODM4OA@@._V1_.jpg",
+    "director": "",
+    "genre": "",
+    "imdb_url": "https://www.imdb.com/title/tt0903624/",
+    "_lookup_title": "The Hobbit An Unexpected Journey",
+    "_lookup_year": 2012
   }
 ]
