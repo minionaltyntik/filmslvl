@@ -117,22 +117,5 @@ window.MOVIES_DATA = [
     "imdb_url": "https://www.imdb.com/title/tt15398776/",
     "_lookup_title": "Oppenheimer",
     "_lookup_year": 2023
-  },
-  {
-    "id": "без-названия",
-    "title": "Без названия",
-    "year": "—",
-    "rating": 0,
-    "tier": "B",
-    "recommend": false,
-    "vibe": "",
-    "watched": "",
-    "review": "",
-    "poster": "",
-    "director": "",
-    "genre": "",
-    "imdb_url": "",
-    "_lookup_title": "Без названия",
-    "_lookup_year": null
   }
 ];
