@@ -11,7 +11,7 @@ Automated personal cinema log & curated recommendation showcase styled in dark w
 
 ![Preview](./preview.jpg)
 
-## ⚙️ Architecture & Features
+## Architecture & Features
 - **Zero-API-Key Scraper (`build.py`)** — parses Obsidian YAML frontmatter & Markdown reviews, auto-resolves HD posters, release years, directors, genres, and IMDb links with local JSON caching.
 - **Automated CI/CD** — GitHub Actions runs the Python builder on every push and deploys straight to GitHub Pages.
 - **Interactive Webcore UI** — instant filtering (`All` / `★ Recommended` / `S-Tier`), evening movie randomizer, live search, and direct `#slug` deep-links for sharing individual reviews with friends.
