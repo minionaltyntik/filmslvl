@@ -85,6 +85,23 @@
     "_lookup_year": 1988
   },
   {
+    "id": "a-clockwork-orange",
+    "title": "A Clockwork Orange",
+    "year": 1971,
+    "rating": 3,
+    "tier": "F",
+    "recommend": false,
+    "vibe": "хз отстой",
+    "watched": "2026-10-22",
+    "review": "мега дрисло гавно отстой хуже карцерной пытки и тд (смягченный вариант)",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMTY3MjM1Mzc4N15BMl5BanBnXkFtZTgwODM0NzAxMDE@._V1_.jpg",
+    "director": "",
+    "genre": "",
+    "imdb_url": "https://www.imdb.com/title/tt0066921/",
+    "_lookup_title": "A Clockwork Orange",
+    "_lookup_year": 1971
+  },
+  {
     "id": "jackie-brown",
     "title": "Jackie Brown",
     "year": 1997,
