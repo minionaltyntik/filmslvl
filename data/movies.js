@@ -17,6 +17,23 @@ window.MOVIES_DATA = [
     "_lookup_year": 2006
   },
   {
+    "id": "klaus",
+    "title": "Klaus",
+    "year": 2019,
+    "rating": 8,
+    "tier": "S",
+    "recommend": true,
+    "vibe": "новогодность",
+    "watched": "2026-12-13",
+    "review": "преображение коттеджного хлюпика в тру агента новойпочты, некая кара - экспедиция за полярный круг в серый биом  с квестом раскрутить почту в биоме дикарей, брух находит кента сантаклаусовского и творят рождественские прикольности, в последствии академик импрув чилдренов и всесторонний апгрейд города+дед трансформировался в снег. труу новогоднооо зимний вайбб итдтп",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZDA4ODhlMzctNGRmYi00NmViLTkxZGYtZjRkNGQ5YzYwYWVlXkEyXkFqcGc@._V1_.jpg",
+    "director": "",
+    "genre": "",
+    "imdb_url": "https://www.imdb.com/title/tt4729430/",
+    "_lookup_title": "Klaus",
+    "_lookup_year": 2019
+  },
+  {
     "id": "batman-begins",
     "title": "Batman begins",
     "year": 2005,
