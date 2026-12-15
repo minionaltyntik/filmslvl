@@ -1,5 +1,22 @@
 window.MOVIES_DATA = [
   {
+    "id": "без-названия",
+    "title": "Без названия",
+    "year": "—",
+    "rating": 8,
+    "tier": "A",
+    "recommend": false,
+    "vibe": "",
+    "watched": "2026-12-15",
+    "review": "",
+    "poster": "",
+    "director": "",
+    "genre": "",
+    "imdb_url": "",
+    "_lookup_title": "Без названия",
+    "_lookup_year": null
+  },
+  {
     "id": "the-prestige",
     "title": "The Prestige",
     "year": 2006,
@@ -170,6 +187,23 @@ window.MOVIES_DATA = [
     "_lookup_year": 2022
   },
   {
+    "id": "requiem-for-a-dream",
+    "title": "Requiem for a Dream",
+    "year": 2000,
+    "rating": 8,
+    "tier": "A",
+    "recommend": true,
+    "vibe": "навечерглядеть",
+    "watched": "2024-05-01",
+    "review": "не наркоманьтесь кароч и нетравокурьте особ иначе отстой",
+    "poster": "https://m.media-amazon.com/images/M/MV5BN2ZlMjIzZjctYzA2My00ZWYyLWI4ZjctMGI2NWYyNzFiZjAwXkEyXkFqcGc@._V1_.jpg",
+    "director": "",
+    "genre": "",
+    "imdb_url": "https://www.imdb.com/title/tt0180093/",
+    "_lookup_title": "Requiem for a Dream",
+    "_lookup_year": 2000
+  },
+  {
     "id": "the-silence-of-the-lambs",
     "title": "The Silence of the Lambs",
     "year": 1991,
@@ -236,6 +270,23 @@ window.MOVIES_DATA = [
     "imdb_url": "https://www.imdb.com/title/tt10366206/",
     "_lookup_title": "John Wick: Chapter 4",
     "_lookup_year": 2023
+  },
+  {
+    "id": "memento",
+    "title": "Memento",
+    "year": 2000,
+    "rating": 7,
+    "tier": "A",
+    "recommend": true,
+    "vibe": "навечерглядеть",
+    "watched": "2023-01-14",
+    "review": "забыл не забывайте",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMGQ3Y2Q4NjktN2E4Ny00Y2Q2LTliZDUtZTNiNjRhY2I0NGIyXkEyXkFqcGc@._V1_.jpg",
+    "director": "",
+    "genre": "",
+    "imdb_url": "https://www.imdb.com/title/tt0209144/",
+    "_lookup_title": "Memento",
+    "_lookup_year": 2000
   },
   {
     "id": "minions-the-rise-of-gru",
@@ -338,6 +389,40 @@ window.MOVIES_DATA = [
     "imdb_url": "https://www.imdb.com/title/tt1745960/",
     "_lookup_title": "Top Gun: Maverick",
     "_lookup_year": 2022
+  },
+  {
+    "id": "final-destination",
+    "title": "Final destination",
+    "year": 2000,
+    "rating": 5,
+    "tier": "D",
+    "recommend": false,
+    "vibe": "на фон чтоль",
+    "watched": "2021-08-24",
+    "review": "всем капут всем смерть догонялки с челиком с косой",
+    "poster": "https://m.media-amazon.com/images/M/MV5BMjE1MjlmOWYtYzdjMS00OTgwLThjMDctZWU4N2FkZjgyNTJiXkEyXkFqcGc@._V1_.jpg",
+    "director": "",
+    "genre": "",
+    "imdb_url": "https://www.imdb.com/title/tt0195714/",
+    "_lookup_title": "Final destination",
+    "_lookup_year": 2000
+  },
+  {
+    "id": "gladiator",
+    "title": "Gladiator",
+    "year": 2000,
+    "rating": 8,
+    "tier": "S",
+    "recommend": true,
+    "vibe": "+аура и тд пон",
+    "watched": "2018-12-19",
+    "review": "когда ты такой  Максимус Децим Меридий с генерала рымской армии до морталкомбат персонажа колизея мясорубиш предателей и балансишь реальность",
+    "poster": "https://m.media-amazon.com/images/M/MV5BYWQ4YmNjYjEtOWE1Zi00Y2U4LWI4NTAtMTU0MjkxNWQ1ZmJiXkEyXkFqcGc@._V1_.jpg",
+    "director": "",
+    "genre": "",
+    "imdb_url": "https://www.imdb.com/title/tt0172495/",
+    "_lookup_title": "Gladiator",
+    "_lookup_year": 2000
   },
   {
     "id": "the-hobbit-an-unexpected-journey",
