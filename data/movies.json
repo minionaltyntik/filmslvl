@@ -1,22 +1,5 @@
 [
   {
-    "id": "без-названия",
-    "title": "Без названия",
-    "year": "—",
-    "rating": 8,
-    "tier": "A",
-    "recommend": false,
-    "vibe": "",
-    "watched": "2026-12-15",
-    "review": "",
-    "poster": "",
-    "director": "",
-    "genre": "",
-    "imdb_url": "",
-    "_lookup_title": "Без названия",
-    "_lookup_year": null
-  },
-  {
     "id": "the-prestige",
     "title": "The Prestige",
     "year": 2006,
